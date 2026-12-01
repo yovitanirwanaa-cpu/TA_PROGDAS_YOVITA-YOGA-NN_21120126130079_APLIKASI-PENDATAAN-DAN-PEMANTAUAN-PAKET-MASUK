@@ -11,6 +11,7 @@ GREEN, DARK, LIME = "#105666", "#0A3323", "#6F8449"  # GREEN = midnight green, D
 MINT, BG, WHITE = "#E3E8C6", "#faf9f2", "#FFFEF6"  # BG = beige
 SOFT = "#DAD8B0"
 ROSY = "#D3968C"  # rosy brown
+PINK, PINK_DARK, PINK_LIGHT = "#CB8D95", "#A7626B", "#E79897"  # aksen pink halaman login
 YEL, TEXT, MUTED, RED = "#839958", "#14291F", "#6B7358", "#A8564B"  # YEL = moss green
 REG_CODE = "TITIP2026"  # kode untuk mendaftarkan petugas baru (ubah sesuai kebutuhan)
 FONT = "Segoe UI"
@@ -478,8 +479,9 @@ class Login(tk.Frame):
         left = tk.Frame(s, bg=DARK, width=380)
         left.pack(side="left", fill="y")
         left.pack_propagate(False)
+        tk.Frame(left, bg=PINK, width=8).pack(side="right", fill="y")
         tk.Label(left, text="TITIP", bg=DARK, fg=WHITE, font=(FONT, 40, "bold")).pack(anchor="w", padx=42, pady=(170, 0))
-        tk.Label(left, text="Terima, Titip, Info Paket", bg=DARK, fg=YEL, font=(FONT, 12, "bold")).pack(anchor="w", padx=42)
+        tk.Label(left, text="Terima, Titip, Info Paket", bg=DARK, fg=PINK_LIGHT, font=(FONT, 12, "bold")).pack(anchor="w", padx=42)
         tk.Label(left, text="Catat paket masuk, pantau status pengambilan, dan simpan riwayatnya dengan rapi.",
                  bg=DARK, fg="#B9C4A0", font=(FONT, 10), wraplength=290, justify="left").pack(anchor="w", padx=42, pady=16)
         right = tk.Frame(s, bg=BG)
@@ -495,8 +497,8 @@ class Login(tk.Frame):
         s.user = Field(i, "Username")
         s.pw = Field(i, "Kata Sandi", secret=True)
         s.kode = Field(i, "Kode Registrasi", secret=True)
-        s.btn = RBtn(i, "", s.submit, w=344, h=44)
-        s.link = tk.Label(i, bg=WHITE, fg=GREEN, font=(FONT, 9, "bold"), cursor="hand2")
+        s.btn = RBtn(i, "", s.submit, bg=PINK, hover=PINK_DARK, w=344, h=44)
+        s.link = tk.Label(i, bg=WHITE, fg=PINK, font=(FONT, 9, "bold"), cursor="hand2")
         s.link.bind("<Button-1>", lambda e: s.toggle())
         s.hint = tk.Label(i, bg=WHITE, fg=MUTED, font=(FONT, 8))
         app.bind("<Return>", lambda e: s.submit())
