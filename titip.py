@@ -399,7 +399,7 @@ class Daftar(tk.Frame):
             RBtn(bar, "Hapus", s.delete, bg=RED, hover="#8A463D", w=90).pack(side="right")
             RBtn(bar, "Urungkan", s.app.urungkan, bg=MINT, fg=DARK, hover="#DCD9AF", w=100).pack(side="right", padx=6)
         else:
-            RBtn(bar, "Batalkan Pengambilan", s.undo, bg=YEL, fg=DARK, hover="#6F8449", w=190).pack(side="left", padx=6)
+            RBtn(bar, "Batalkan Pengambilan", s.undo, bg=ROSY, fg=DARK, hover="#C0817A", w=190).pack(side="left", padx=6)
 
     def sel(s):
         i = s.tree.selection()
